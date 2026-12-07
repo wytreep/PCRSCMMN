@@ -1,0 +1,39 @@
+# ---------------------------------------------------------------------------
+# Datos crudos: el dataset real se descarga de Kaggle.
+# Se conserva la muestra pequeña para que el proyecto corra sin descargas.
+# ---------------------------------------------------------------------------
+data/raw/PdM_*.csv
+!data/raw/sample_telemetry.csv
+
+# Dataset procesado de Azure (≈ 92 MB). El sintético sí se versiona.
+data/processed/dataset_limpio_azure.csv
+
+# ---------------------------------------------------------------------------
+# Artefactos regenerables (matrices .npy, anexos de exploración)
+# ---------------------------------------------------------------------------
+outputs/matrices/
+outputs_azure/matrices/
+outputs_azure/anexos/
+
+# ---------------------------------------------------------------------------
+# Python
+# ---------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# ---------------------------------------------------------------------------
+# Herramientas y sistema
+# ---------------------------------------------------------------------------
+.markdown-collab/
+.ipynb_checkpoints/
+kaggle.json
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

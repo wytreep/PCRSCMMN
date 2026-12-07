@@ -1,0 +1,5 @@
+pandas>=2.0
+numpy>=1.24
+matplotlib>=3.7  # requerido por cholesky_solver.py para la gráfica de ajuste
+scipy>=1.11     # requerido por newton_raphson.py para validar con brentq
+kaggle>=1.6  # opcional, solo para descargar el dataset real

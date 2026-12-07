@@ -1,0 +1,2 @@
+metodo,t0,t_star,umbral,converged,iteraciones,residual_final,wall_time_ms,t_star_scipy,error_vs_scipy
+Newton-Raphson (Python puro),12.285,12.285000703158012,100.0,True,2,0.0,0.009800074622035027,12.285000703158117,1.0480505352461478e-13

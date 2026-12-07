@@ -1,0 +1,3 @@
+metodo,tiempo_ms,error_residual,flops_teoricos,condicion_kappa(XtX),aplica_a
+Cholesky,0.06346800131723285,2.667410121622868e-10,~n^3/3 (9),529.0706045852008,solo matrices simetricas definidas positivas
+LU (pivoteo parcial),0.08698799880221486,5.820766091346741e-11,~2n^3/3 (18),529.0706045852008,cualquier matriz cuadrada no singular
