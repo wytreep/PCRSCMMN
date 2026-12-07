@@ -35,7 +35,7 @@ telemetry-project/
 │   │   └── sample_telemetry.csv
 │   └── processed/          # datos limpios generados por el pipeline
 │       ├── dataset_limpio.csv
-│       └── dataset_limpio_azure.csv
+│       └── dataset_limpio_azure.csv   # generado local, no versionado (92 MB)
 ├── src/
 │   ├── data_prep.py        # Corte 1: limpieza + construcción de matrices
 │   ├── cholesky_solver.py  # Corte 2: Cholesky + comparativa LU vs Cholesky
@@ -46,7 +46,7 @@ telemetry-project/
 │   ├── report_html.py      # Corte 3: render del reporte HTML
 │   └── main_pipeline.py    # Corte 3: orquestador + métricas + CLI
 ├── outputs/
-│   ├── matrices/           # X, X^T X, X^T y, y (.npy) por máquina/sensor/grado
+│   ├── matrices/           # X, X^T X, X^T y, y (.npy) por caso (no versionado)
 │   ├── reporte_final.md    # reporte final (Markdown)
 │   ├── reporte_final.html  # reporte final (HTML autocontenido)
 │   ├── reporte_final.pdf   # reporte final (PDF A4, con --pdf)
