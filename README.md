@@ -175,7 +175,7 @@ py -3 src/lu_solver.py \
 Genera:
 - `outputs/coeficientes_lu.csv` — coeficientes `β` del polinomio (vía LU puro).
 - `outputs/benchmark_lu_cholesky.csv` — tiempo de ejecución y conteo de
-  operaciones, LU (Python puro) vs Cholesky (numpy vectorizado).
+  operaciones, LU (Python puro) vs Cholesky (implementado).
 
 ### Resultado y una observación importante sobre el benchmark
 
@@ -185,7 +185,8 @@ obtenidos por Cholesky en la Parte 1 de Yeison, lo cual es la validación
 cruzada esperada entre ambos métodos.
 
 Sin embargo, en tiempo de pared el LU en Python puro salió **más rápido**
-que el Cholesky vectorizado con numpy para este sistema tan pequeño (3×3).
+que el Cholesky implementado (que usa numpy solo para los productos internos)
+para este sistema tan pequeño (3×3).
 Esto no contradice la teoría: se debe a que, para matrices muy chicas, el
 overhead de invocar funciones de numpy (dispatch, chequeos, asignación de
 arrays) pesa más que el cómputo mismo, mientras que un ciclo `for` en Python
@@ -201,7 +202,7 @@ cruce esperado:
 | 20  | 0.207 | 0.395 | 0.52 |
 | 40  | 1.407 | 1.288 | 1.09 |
 
-A partir de `n≈40` Cholesky vectorizado empieza a ganar, y la ventaja crece
+A partir de `n≈40` Cholesky empieza a ganar, y la ventaja crece
 con `n` — consistente con que su costo teórico (`~n³/3`) es la mitad del de
 LU (`~2n³/3`). El conteo de operaciones (columna `operaciones_contadas` de
 `benchmark_lu_cholesky.csv`), que sí es independiente del lenguaje o de

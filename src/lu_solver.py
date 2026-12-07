@@ -204,7 +204,7 @@ def lu_solve_pure(
 
 
 # ---------------------------------------------------------------------------
-# 3. Benchmark: LU (Python puro) vs Cholesky (numpy vectorizado)
+# 3. Benchmark: LU (Python puro) vs Cholesky (implementado; NumPy solo para arreglos)
 # ---------------------------------------------------------------------------
 
 def _time_pure_lu(A_list, b_list, repeats: int) -> float:
@@ -226,7 +226,7 @@ def _time_cholesky(A_np: np.ndarray, b_np: np.ndarray, repeats: int) -> float:
 def benchmark_lu_vs_cholesky(
     XtX: np.ndarray, Xty: np.ndarray, repeats: int = 50
 ) -> tuple[pd.DataFrame, list[float], OpCounter]:
-    """Compara LU (Python puro, este módulo) vs Cholesky (numpy, cholesky_solver.py)
+    """Compara LU (Python puro, este módulo) vs Cholesky (implementado en cholesky_solver.py)
     en operaciones contadas y en tiempo de pared (wall-clock).
     """
     n = XtX.shape[0]
@@ -249,7 +249,7 @@ def benchmark_lu_vs_cholesky(
             "flops_teoricos": f"~2n^3/3 ({2 * n**3 // 3})",
         },
         {
-            "metodo": "Cholesky (numpy vectorizado)",
+            "metodo": "Cholesky (implementado)",
             "tiempo_ms": t_chol_ms,
             "operaciones_contadas": None,
             "mult_div_contadas": None,
@@ -328,7 +328,7 @@ def main() -> None:
     print(f"Coeficientes beta (P(t), orden creciente), vía LU puro: {beta_lu}")
     print(f"Operaciones contadas -> mult/div: {counter.mult_div}, "
           f"add/sub: {counter.add_sub}, total: {counter.total}")
-    print("\nBenchmark LU (Python puro) vs Cholesky (numpy):")
+    print("\nBenchmark LU (Python puro) vs Cholesky (implementado):")
     print(table.to_string(index=False))
     print(f"\nCoeficientes guardados en: {args.coeffs_out}")
     print(f"Benchmark guardado en: {args.benchmark_out}")

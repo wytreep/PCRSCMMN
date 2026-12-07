@@ -7,12 +7,11 @@
 
 ## 1. Resumen ejecutivo
 
-Se ejecutó el pipeline completo (limpieza → matrices → Cholesky → LU → Newton-Raphson → evaluación) sobre **2 caso(s)**, de los cuales **2** terminaron sin errores.
+Se ejecutó el pipeline completo (limpieza → matrices → Cholesky → LU → Newton-Raphson → evaluación) sobre **1 caso(s)**, de los cuales **1** terminaron sin errores.
 
 | Caso | Obs. | Parám. | R² | RMSE | κ(XᵀX) | Δβ máx. | Método más rápido |
 |---|---:|---:|---:|---:|---:|---:|---|
 | m1_volt_deg2 | 482 | 3 | 0.0019 | 2.939e+00 | 5.2e+02 | 4.6e-13 | LU Python puro |
-| m2_vibration_deg1 | 484 | 2 | 0.0053 | 5.571e-01 | 1.9e+01 | 7.1e-15 | LU Python puro |
 
 El ajuste se evalúa con el β de referencia (Cholesky); Δβ máx. es la mayor diferencia absoluta entre los coeficientes de Cholesky y los de LU en Python puro.
 
@@ -32,12 +31,12 @@ main_pipeline.py   →  métricas, validación cruzada y reporte final
 
 | Etapa | Tiempo acumulado |
 |---|---:|
-| Preparación de datos (Corte 1) | 0.0730 s |
-| Cholesky + comparativa (Corte 2) | 0.3844 s |
-| LU Python puro + benchmark (Corte 2) | 0.0177 s |
-| Newton-Raphson + validación (Corte 3) | 1.3681 s |
+| Preparación de datos (Corte 1) | 0.0576 s |
+| Cholesky + comparativa (Corte 2) | 0.2729 s |
+| LU Python puro + benchmark (Corte 2) | 0.0144 s |
+| Newton-Raphson + validación (Corte 3) | 2.5737 s |
 | Generación de reporte y tablas resumen | — |
-| **Tiempo total del orquestador** | **1.9939 s** |
+| **Tiempo total del orquestador** | **3.1259 s** |
 
 ## 3. Calidad de datos (Corte 1)
 
@@ -85,9 +84,9 @@ Limpieza aplicada: eliminación de duplicados, imputación de nulos por máquina
 
 | Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
 |---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0485 | 0.000e+00 | — | ~n^3/3 (9) |
-| LU (numpy, pivoteo parcial) | 0.0875 | 1.500e-11 | — | ~2n^3/3 (18) |
-| LU (Python puro, pivoteo parcial) | 0.0057 | 1.500e-11 | 43 | ~2n^3/3 (18) |
+| Cholesky (implementado) | 0.0801 | 0.000e+00 | — | ~n^3/3 (9) |
+| LU (numpy, pivoteo parcial) | 0.1175 | 1.500e-11 | — | ~2n^3/3 (18) |
+| LU (Python puro, pivoteo parcial) | 0.0081 | 1.500e-11 | 43 | ~2n^3/3 (18) |
 
 **Umbral de saturación (Newton-Raphson)**
 
@@ -118,59 +117,11 @@ _Gráfica: `convergencia_nr_m1_volt_deg2.png`_
 
 _Gráfica: `ajuste_polinomio_m1_volt_deg2.png`_
 
-### 4.2 machineID=2, sensor=vibration, grado=1
-
-- Observaciones: **484** · Parámetros: **2** · Rango de X: **2**
-- Número de condición: **κ(XᵀX) = 1.935e+01**
-- Ecuación ajustada: `P(t) = 41.1708 + 0.140892·t`
-
-**Coeficientes β (orden creciente de grado)**
-
-| Grado | β Cholesky | β LU numpy | β LU Python puro | Diferencia abs. |
-|---:|---:|---:|---:|---:|
-| 0 | 41.1708095115 | 41.1708095115 | 41.1708095115 | 7.105e-15 |
-| 1 | 0.1408924920 | 0.1408924920 | 0.1408924920 | 0.000e+00 |
-
-**Métricas de ajuste (β de referencia)**
-
-| Métrica | Valor |
-|---|---:|
-| R² | 0.0053 |
-| RMSE | 5.571e-01 |
-| MAE | 4.392e-01 |
-| Error absoluto máximo | 1.564e+00 |
-| Suma de cuadrados residual (SSE) | 1.502e+02 |
-| Grados de libertad (n − p) | 482 |
-
-**Comparación de solvers sobre XᵀX β = Xᵀy**
-
-| Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
-|---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0432 | 3.638e-12 | — | ~n^3/3 (2) |
-| LU (numpy, pivoteo parcial) | 0.0353 | 1.819e-12 | — | ~2n^3/3 (5) |
-| LU (Python puro, pivoteo parcial) | 0.0030 | 1.819e-12 | 17 | ~2n^3/3 (5) |
-
-**Umbral de saturación (Newton-Raphson)**
-
-_No se pudo calcular el umbral para este caso._
-
-**Diagnóstico**
-
-- κ(XᵀX) = 1.935e+01: sistema bien condicionado; el error numérico amplificado por la matriz es pequeño.
-- Validación cruzada correcta: Cholesky y LU coinciden con un error relativo de 1.726e-16 en los coeficientes β.
-- R² = 0.0053: el polinomio explica poca varianza del sensor; considera otro grado o revisa si el sensor tiene tendencia polinómica.
-- No se pudo calcular el umbral de saturación: No se encontró cambio de signo en [0.0, 20.0]. Verifica el umbral o amplía el rango de escaneo con --scan-range.
-
-![Ajuste machineID=2, sensor=vibration, grado=1](ajuste_polinomio_m2_vibration_deg1.png)
-
-_Gráfica: `ajuste_polinomio_m2_vibration_deg1.png`_
-
 ## 5. Validación cruzada Cholesky ↔ LU
 
 | Caso | ‖Δβ‖∞ | ‖Δβ‖₂ / ‖β_chol‖₂ | ¿Coinciden (≤ 1e-8)? |
 |---|---:|---:|---|
 | m1_volt_deg2 | 4.612e-13 | 3.713e-15 | Sí |
-| m2_vibration_deg1 | 7.105e-15 | 1.726e-16 | Sí |
 
 Ambos métodos resuelven el mismo sistema de ecuaciones normales, por lo que deben entregar los mismos coeficientes salvo error de redondeo. Una diferencia mayor a la tolerancia indicaría un problema de condicionamiento o un error de implementación.
 
@@ -186,8 +137,8 @@ Newton-Raphson resuelve f(t) = P(t) − umbral = 0. El t₀ se obtiene por cambi
 
 ## 7. Lectura de los resultados
 
-- Condicionamiento: κ(XᵀX) va de **1.935e+01** a **5.198e+02**. La normalización de t a [0, 1] mantiene el sistema manejable para grados 1 y 2.
-- Bondad de ajuste: R² entre **0.0019** y **0.0053** según el sensor y la máquina; el modelo es descriptivo de la tendencia, no un predictor de fallas.
+- Condicionamiento: κ(XᵀX) va de **5.198e+02** a **5.198e+02**. La normalización de t a [0, 1] mantiene el sistema manejable para grados 1 y 2.
+- Bondad de ajuste: R² entre **0.0019** y **0.0019** según el sensor y la máquina; el modelo es descriptivo de la tendencia, no un predictor de fallas.
 - Costo algorítmico: el conteo de operaciones (independiente del lenguaje) confirma que Cholesky requiere aproximadamente la mitad de flops que LU; en sistemas 3×3 el tiempo de pared está dominado por el overhead de numpy, por lo que el benchmark de operaciones es la métrica más confiable.
 - Trazabilidad: cada caso deja sus matrices, coeficientes, tablas y gráfica en `outputs/`, y este reporte se regenera con un solo comando.
 
@@ -215,7 +166,7 @@ El primer caso además escribe los nombres canónicos (`comparativa_lu_cholesky.
 ## 9. Reproducibilidad
 
 ```bash
-python src/main_pipeline.py --configs "1:volt:2,2:vibration:1" --repeats 100 --pdf
+python src/main_pipeline.py --configs "1:volt:2" --repeats 100 --pdf
 ```
 
 Entorno: Python 3.13.12 · numpy 2.4.3 · pandas 3.1.0 · scipy 1.18.1 · Windows-11-10.0.26200-SP0.

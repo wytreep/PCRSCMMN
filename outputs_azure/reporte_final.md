@@ -89,7 +89,7 @@ Limpieza aplicada: eliminación de duplicados, imputación de nulos por máquina
 
 | Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
 |---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0476 | 4.835e-10 | — | ~n^3/3 (9) |
+| Cholesky (implementado) | 0.0476 | 4.835e-10 | — | ~n^3/3 (9) |
 | LU (numpy, pivoteo parcial) | 0.0791 | 2.603e-10 | — | ~2n^3/3 (18) |
 | LU (Python puro, pivoteo parcial) | 0.0065 | 2.603e-10 | 43 | ~2n^3/3 (18) |
 
@@ -137,7 +137,7 @@ _Gráfica: `ajuste_polinomio_m1_volt_deg2.png`_
 
 | Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
 |---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0500 | 0.000e+00 | — | ~n^3/3 (9) |
+| Cholesky (implementado) | 0.0500 | 0.000e+00 | — | ~n^3/3 (9) |
 | LU (numpy, pivoteo parcial) | 0.0677 | 1.302e-10 | — | ~2n^3/3 (18) |
 | LU (Python puro, pivoteo parcial) | 0.0059 | 1.302e-10 | 43 | ~2n^3/3 (18) |
 
@@ -199,7 +199,7 @@ _Gráfica: `ajuste_polinomio_m5_volt_deg2.png`_
 
 | Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
 |---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0592 | 5.821e-11 | — | ~n^3/3 (9) |
+| Cholesky (implementado) | 0.0592 | 5.821e-11 | — | ~n^3/3 (9) |
 | LU (numpy, pivoteo parcial) | 0.0930 | 2.667e-10 | — | ~2n^3/3 (18) |
 | LU (Python puro, pivoteo parcial) | 0.0141 | 2.667e-10 | 43 | ~2n^3/3 (18) |
 
@@ -261,7 +261,7 @@ _Gráfica: `ajuste_polinomio_m6_volt_deg2.png`_
 
 | Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
 |---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0523 | 5.821e-11 | — | ~n^3/3 (9) |
+| Cholesky (implementado) | 0.0523 | 5.821e-11 | — | ~n^3/3 (9) |
 | LU (numpy, pivoteo parcial) | 0.0837 | 1.302e-10 | — | ~2n^3/3 (18) |
 | LU (Python puro, pivoteo parcial) | 0.0059 | 1.302e-10 | 43 | ~2n^3/3 (18) |
 
@@ -323,7 +323,7 @@ _Gráfica: `ajuste_polinomio_m8_volt_deg2.png`_
 
 | Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
 |---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0515 | 2.667e-10 | — | ~n^3/3 (9) |
+| Cholesky (implementado) | 0.0515 | 2.667e-10 | — | ~n^3/3 (9) |
 | LU (numpy, pivoteo parcial) | 0.0626 | 2.603e-10 | — | ~2n^3/3 (18) |
 | LU (Python puro, pivoteo parcial) | 0.0056 | 2.603e-10 | 43 | ~2n^3/3 (18) |
 
@@ -385,7 +385,7 @@ _Gráfica: `ajuste_polinomio_m9_volt_deg2.png`_
 
 | Método | Tiempo (ms) | ‖XᵀXβ − Xᵀy‖ | Operaciones contadas | Costo teórico |
 |---|---:|---:|---:|---:|
-| Cholesky (numpy vectorizado) | 0.0635 | 2.667e-10 | — | ~n^3/3 (9) |
+| Cholesky (implementado) | 0.0635 | 2.667e-10 | — | ~n^3/3 (9) |
 | LU (numpy, pivoteo parcial) | 0.0870 | 5.821e-11 | — | ~2n^3/3 (18) |
 | LU (Python puro, pivoteo parcial) | 0.0107 | 5.821e-11 | 43 | ~2n^3/3 (18) |
 

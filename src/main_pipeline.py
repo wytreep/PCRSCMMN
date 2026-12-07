@@ -325,7 +325,7 @@ def build_comparison(
     n = XtX.shape[0]
     entries = [
         {
-            "metodo": "Cholesky (numpy vectorizado)",
+            "metodo": "Cholesky (implementado)",
             "beta": beta_cholesky,
             "tiempo_ms": _cell(cholesky_table, "Cholesky", "tiempo_ms"),
             "operaciones_contadas": None,

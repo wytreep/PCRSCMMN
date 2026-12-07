@@ -1,3 +1,3 @@
 metodo,tiempo_ms,operaciones_contadas,mult_div_contadas,add_sub_contadas,flops_teoricos
-"LU (Python puro, pivoteo parcial)",0.0056600000243633986,43.0,23.0,20.0,~2n^3/3 (18)
-Cholesky (numpy vectorizado),0.051914999494329095,,,,~n^3/3 (9)
+"LU (Python puro, pivoteo parcial)",0.00813699996797368,43.0,23.0,20.0,~2n^3/3 (18)
+Cholesky (implementado),0.07171999983256683,,,,~n^3/3 (9)

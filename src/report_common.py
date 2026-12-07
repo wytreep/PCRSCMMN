@@ -48,7 +48,7 @@ def _fmt_sci_short(value, digits: int = 1) -> str:
 def _short_method(name: str) -> str:
     """Nombre corto del solver para la tabla del resumen ejecutivo."""
     return {
-        "Cholesky (numpy vectorizado)": "Cholesky numpy",
+        "Cholesky (implementado)": "Cholesky propio",
         "LU (numpy, pivoteo parcial)": "LU numpy",
         "LU (Python puro, pivoteo parcial)": "LU Python puro",
     }.get(str(name), str(name))
